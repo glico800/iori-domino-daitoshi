@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>ドミノ大都市</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#ffc928">
+  <meta name="description" content="町じゅうにドミノを並べて、1つ押したら全部たおれるゲームです。">
+
+  <!-- SNSでシェアしたときのカード -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="いおりゲームズ">
+  <meta property="og:title" content="ドミノ大都市">
+  <meta property="og:description" content="町じゅうにドミノを並べて、1つ押したら全部たおれるゲームです。">
+  <meta property="og:url" content="https://glico800.github.io/iori-domino-daitoshi/">
+  <meta property="og:image" content="https://glico800.github.io/iori-domino-daitoshi/ogp.png">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="icon.png">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage" data-scene="title">
+  <canvas id="cv" role="img" aria-label="積み木の町に、虹色のドミノが並んでいる"></canvas>
+
+  <!-- さいしょの 画面 -->
+  <section id="title">
+    <h1>ドミノ大都市</h1>
+    <div id="menu">
+      <div id="stages"></div>
+      <div id="modes">
+        <button type="button" data-m="free"><kbd>7</kbd>自由な町</button>
+        <button type="button" data-m="auto" class="red"><kbd>8</kbd>おまかせ大都市</button>
+        <button type="button" data-b="book" class="white"><kbd>H</kbd>説明書</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 遊んでいるときの 表示 -->
+  <div id="hud">
+    <div id="top">
+      <button type="button" class="chip" data-b="home">やめる</button>
+      <span id="name" class="chip"></span>
+      <span id="tip"></span>
+      <button type="button" class="chip" data-b="book"><kbd>H</kbd>説明書</button>
+      <button type="button" class="chip" id="mute" data-b="mute" aria-pressed="false" aria-label="音を消す"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5l5 4v-13l-5 4z" fill="currentColor"/><path class="wave" d="M16 9a4 4 0 0 1 0 6M18.6 6.4a8 8 0 0 1 0 11.2"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+    </div>
+    <div id="cnt"><b id="num">0</b><span id="of"></span></div>
+    <div id="bottom">
+      <div id="tools"></div>
+      <button type="button" id="go" data-b="go"></button>
+    </div>
+  </div>
+  <div id="ban" role="status"></div>
+
+  <!-- けっか -->
+  <section id="end" hidden><h2 id="endT"></h2><div id="stars"></div><p id="endD"></p><div id="btns"></div></section>
+
+  <!-- 説明書（いつでも 開ける） -->
+  <section id="book" hidden>
+    <div id="paper">
+      <header><h2>ドミノ大都市 説明書</h2><button type="button" class="chip" data-b="shut">とじる</button></header>
+      <ol id="how">
+        <li><canvas data-p="0"></canvas><b>マウスでなぞる</b>ドミノがずらっと並ぶよ</li>
+        <li><canvas data-p="1"></canvas><b>スペースキー</b>旗のドミノを「ツン」と押すよ</li>
+        <li><canvas data-p="2"></canvas><b>全部たおれたら勝ち</b>建物もしかけも巻きこもう</li>
+      </ol>
+      <div id="two">
+        <div><h3>操作</h3><dl>
+          <dt>マウスでなぞる</dt><dd>並べる</dd>
+          <dt>右ボタンでなぞる</dt><dd>消す</dd>
+          <dt><kbd>Shift</kbd>＋なぞる</dt><dd>まっすぐ並べる</dd>
+          <dt><kbd>スペース</kbd></dt><dd>たおす。たおれている間は長押しで早送り</dd>
+          <dt><kbd>R</kbd></dt><dd>全部立て直す</dd>
+          <dt><kbd>Z</kbd></dt><dd>1つ前にもどす</dd>
+          <dt><kbd>T</kbd></dt><dd>自由な町で、しかけの向きを変える</dd>
+          <dt>ホイール</dt><dd>大きく、小さく</dd>
+          <dt><kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd></dt><dd>町を動かす</dd>
+        </dl></div>
+        <div><h3>モード</h3><dl>
+          <dt>6つの町</dt><dd>押せるのは1回だけ。建物としかけを全部たおそう</dd>
+          <dt>自由な町</dt><dd>好きな物を置いて、自分の町を作る。町は残るよ</dd>
+          <dt>おまかせ大都市</dt><dd>町が一瞬でできる。好きな所を押すだけ</dd>
+        </dl><h3>星の取り方</h3><dl>
+          <dt>星1つ</dt><dd>半分たおす</dd><dt>星2つ</dt><dd>全部たおす</dd><dt>星3つ</dt><dd>少ないドミノで全部たおす</dd>
+        </dl><h3>コツ</h3><p>水の上には並べられない。タワー、電車、大砲で川をこえよう。こまったら「お手本」を押してね。</p></div>
+      </div>
+      <h3>町にある物</h3>
+      <ul id="mono"></ul>
+    </div>
+  </section>
+</main>
+<script src="machi.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
